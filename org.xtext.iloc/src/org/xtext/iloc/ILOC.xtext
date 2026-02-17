@@ -1,0 +1,38 @@
+grammar org.xtext.iloc.ILOC with org.eclipse.xtext.common.Terminals
+
+generate iloc "http://www.xtext.org/iloc/ILOC"
+
+import "http://www.eclipse.org/emf/2002/Ecore" as ecore
+
+Model:
+	sentence+=Statement*;
+
+Statement:
+	R3Statement | R2Statement | R2C1Statement | R1C1Statement;
+
+R3Statement:
+	{ R3Statement }
+	op=Operation_r3 src1=Register src2=Register dest=Register EOL;
+
+R2Statement:
+	{ R2Statement }
+	op=Operation_r2 reg1=Register reg2=Register EOL;
+
+R2C1Statement:
+	{ R2C1Statement }
+	op=Operation_r2_c1 src=Register const=INT dest=Register EOL;
+
+R1C1Statement:
+	{ R1C1Statement }
+	op=Operation_r1_c1 const=INT reg=Register EOL;
+
+Operation_r3:    'add'   | 'sub'  | 'mult'  | 'div';
+Operation_r2_c1: 'addI'  | 'subI' | 'multI' | 'divI';
+Operation_r2:    'load'  | 'store';
+Operation_r1_c1: 'loadI' | 'storeI';
+
+Register:
+	  'R1'  | 'R2'  | 'R3'  | 'R4'  | 'R5'  | 'R6'  | 'R8'  | 'R7'  | 'R9'  | 'R10'
+	| 'R11' | 'R12' | 'R13' | 'R14' | 'R15' | 'R16' | 'R17' | 'R18' | 'R19' | 'R20';
+
+terminal EOL: '.' '\n'?;

@@ -1,0 +1,27 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: org.xtext.iloc
+Bundle-ManifestVersion: 2
+Bundle-Name: org.xtext.iloc
+Bundle-Vendor: My Company
+Bundle-Version: 1.0.0.qualifier
+Bundle-SymbolicName: org.xtext.iloc;singleton:=true
+Require-Bundle: org.eclipse.xtext,
+ org.eclipse.xtext.xbase,
+ org.eclipse.equinox.common;bundle-version="3.19.0",
+ org.eclipse.emf.ecore,
+ org.eclipse.xtext.xbase.lib;bundle-version="2.39.0",
+ org.eclipse.emf.common,
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: org.xtext.iloc,
+ org.xtext.iloc.generator,
+ org.xtext.iloc.iloc,
+ org.xtext.iloc.iloc.impl,
+ org.xtext.iloc.iloc.util,
+ org.xtext.iloc.parser.antlr,
+ org.xtext.iloc.parser.antlr.internal;x-internal:=true,
+ org.xtext.iloc.scoping,
+ org.xtext.iloc.serializer,
+ org.xtext.iloc.services,
+ org.xtext.iloc.validation
+Import-Package: org.apache.log4j

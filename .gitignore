@@ -1,0 +1,7 @@
+target
+src-gen
+xtend-gen
+.metadata
+bin
+generated
+*.xml_gen
